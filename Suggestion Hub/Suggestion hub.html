@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Norkem Park Community Suggestions</title>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    
+    header {
+      background: #111;
+      padding: 20px 0;
+      text-align: center;
+      border-bottom: 3px solid #1e90ff;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+    }
+
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+
+    h3 {
+      color: #ddd;
+      font-weight: 400;
+      line-height: 1.6;
+      text-align: center;
+      white-space: nowrap;
+      font-size: clamp(14px, 2vw, 22px);
+      margin-bottom: 40px;
+    }
+
+    h4 {
+      color: #ddd;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+
+    .rules-wrapper {
+      background: #111;
+      width: 100%;
+      padding: 20px 0;
+      margin-bottom: 30px;
+    }
+
+    .rules {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+    .rules h4 {
+      color: #1e90ff;
+      margin-top: 0;
+    }
+
+    .rules ul {
+      list-style: decimal;
+      padding-left: 20px;
+    }
+
+    .rules li {
+      margin: 10px 0;
+    }
+
+    .suggestion-wrapper {
+      background: #111;
+      width: 100%;
+      padding: 30px 0;
+      margin-bottom: 40px;
+    }
+
+    .suggestion-box {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      resize: none;
+      margin-bottom: 15px;
+      font-size: 16px;
+      background: #000;
+      color: #fff;
+      transition: 0.3s ease;
+    }
+
+    textarea:focus {
+      border-color: #1e90ff;
+      outline: none;
+    }
+
+    button {
+      background: #1e90ff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #3aa0ff;
+      box-shadow: 0 0 10px #1e90ff;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-size: 2rem;
+      border-bottom: 2px solid #1e90ff;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    
+    .suggestion-card {
+      background: #111;
+      margin: 15px 0;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .suggestion-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.8);
+    }
+
+    .suggestion-text {
+      flex: 1;
+      font-size: 1.1rem;
+      color: #eee;
+    }
+
+    .upvote-btn {
+      background: none;
+      border: 2px solid #1e90ff;
+      color: #1e90ff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s ease;
+      margin-left: 15px;
+    }
+
+    .upvote-btn:hover {
+      background: #1e90ff;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Norkem Park Community Suggestions</h1>
+  </header>
+
+  <div class="container">
+    <h3>This is the Norkem Park Community suggestion hub. All your suggestions are read by community leaders and discussed in the next meeting.</h3>
+  </div>
+
+  
+  <div class="rules-wrapper">
+    <div class="rules container">
+      <h4>Rules</h4>
+      <ul>
+        <li>Please be respectful when you submit your suggestions.</li>
+        <li>Do not repeatedly give the same suggestion if it has already been given (use the suggestion list for reference).</li>
+        <li>This is not a platform for complaints — we need constructive feedback only.</li>
+        <li>This platform is not intended for emergencies. In emergencies, contact the authorities directly.</li>
+        <li>If you need a quick answer, please use the Community WhatsApp group where someone will respond promptly.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="suggestion-wrapper">
+    <div class="suggestion-box container">
+      <textarea id="suggestionInput" rows="4" placeholder="Write your suggestion here..."></textarea>
+      <button onclick="addSuggestion()">Submit</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Suggestions List</h2>
+    <ul id="suggestionList"></ul>
+  </div>
+
+<script>
+    
+    window.onload = function() {
+      let saved = JSON.parse(localStorage.getItem("suggestions")) || [];
+      saved.forEach(text => addSuggestionToList(text));
+    };
+
+    function addSuggestion() {
+      let input = document.getElementById("suggestionInput");
+      let text = input.value.trim();
+
+      if (text !== "") {
+        addSuggestionToList(text);
+        saveSuggestion(text);
+        input.value = "";
+      } else {
+        alert("Please write a suggestion before submitting!");
+      }
+    }
+
+    function addSuggestionToList(text) {
+      let li = document.createElement("li");
+      li.classList.add("suggestion-card");
+
+      let span = document.createElement("span");
+      span.classList.add("suggestion-text");
+      span.textContent = text;
+
+      let upvoteBtn = document.createElement("button");
+      upvoteBtn.classList.add("upvote-btn");
+      upvoteBtn.textContent = "Upvote";
+      upvoteBtn.onclick = () => {
+        upvoteBtn.textContent = "✓ Voted";
+        upvoteBtn.disabled = true;
+      };
+
+      li.appendChild(span);
+      li.appendChild(upvoteBtn);
+
+      document.getElementById("suggestionList").appendChild(li);
+    }
+
+    function saveSuggestion(text) {
+      let saved = JSON.parse(localStorage.getItem("suggestions")) || [];
+      saved.push(text);
+      localStorage.setItem("suggestions", JSON.stringify(saved));
+    }
+</script>
+</body>
+</html>
